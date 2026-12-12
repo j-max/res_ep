@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Claude Code personal settings (launch.json is shared and stays tracked)
+.claude/settings.local.json
+
+# Recipe data: backups exported from the app and raw notes-app exports
+# for the bulk import. These hold the real recipe collection, so keep
+# them out of the repo.
+recipes-*.json
+import/
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment / secrets (for when a hosted database is added)
+.env
+.env.*

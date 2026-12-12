@@ -1,0 +1,106 @@
+[
+  {
+    "id": "sample-shrub",
+    "title": "Service Berry/Rose Petal Shrub",
+    "date": "",
+    "category": "Drinks",
+    "tags": [
+      "shrub",
+      "berries"
+    ],
+    "ingredientGroups": [
+      {
+        "name": "",
+        "items": [
+          "Service berries 250g",
+          "Honey 170g",
+          "Ginger (grated) 12g",
+          "Unfiltered cider vinegar 120g",
+          "Red wine vinegar 120g",
+          "Rose Petals 7g"
+        ]
+      }
+    ],
+    "steps": [
+      "Stir berries into honey and ginger and let sit 30 minutes",
+      "Transfer to blender with remaining ingredients and puree",
+      "Transfer to 1 quart mason jar, place a piece of parchment paper directly on surface of puree",
+      "Seal the jar tightly and let sit 4 days at room temp",
+      "Strain and store in fridge"
+    ],
+    "notes": "Mix 2 oz shrub with 4 oz Sparkeling water to drink",
+    "raw": "Service Berry/Rose Petal Shrub\n\nService berries 250g\nHoney 170g\nGinger (grated) 12g\nUnfiltered cider vinegar 120g\nRed wine vinegar 120g\nRose Petals 7g\n\nStir berries into honey and ginger and let sit 30 minutes\nTransfer to blender with remaining ingredients and puree \nTransfer to 1 quart mason jar, place a piece of parchment paper directly on surface of puree\nSeal the jar tightly and let sit 4 days at room temp\nStrain and store in fridge \n\nMix 2 oz shrub with 4 oz Sparkeling water to drink",
+    "source": "Sample from notes"
+  },
+  {
+    "id": "sample-pancakes",
+    "title": "Master Sourdough Pancake/ Waffles",
+    "date": "2020",
+    "category": "Breakfast",
+    "tags": [
+      "sourdough",
+      "pancakes",
+      "waffles"
+    ],
+    "ingredientGroups": [
+      {
+        "name": "Day 1",
+        "items": [
+          "Ww 189g",
+          "Butter 126g",
+          "Yogurt 250g",
+          "Starter 280g",
+          "Honey 44g"
+        ]
+      },
+      {
+        "name": "Day 2",
+        "items": [
+          "Baking soda 5.5g",
+          "Baking powder 5.5g",
+          "Blueberries 220g",
+          "Eggs 150g",
+          "Salt 6.5g."
+        ]
+      }
+    ],
+    "steps": [],
+    "notes": "",
+    "raw": "Master Sourdough Pancake/ Waffles (2020)\n\nDay 1:\nWw 189g\nButter 126g\nYogurt 250g\nStarter 280g\nHoney 44g\n\n\nDay 2:\nBaking soda 5.5g\nBaking powder 5.5g\nBlueberries 220g\nEggs 150g \nSalt 6.5g.",
+    "source": "Sample from notes"
+  },
+  {
+    "id": "sample-mulled-wine",
+    "title": "Mulled Wine",
+    "date": "",
+    "category": "Drinks",
+    "tags": [
+      "wine",
+      "holiday"
+    ],
+    "ingredientGroups": [
+      {
+        "name": "",
+        "items": [
+          "Wine 750g",
+          "Honey 35g",
+          "Cointreau or Brandy 85g",
+          "Ginger (thinly shaved) 7g",
+          "Star anise 1.3g",
+          "Cloves .2g",
+          "Cardamom .6g",
+          "Cinnamon stick 2.9g",
+          "Vanilla bean 1?ea",
+          "Zest of 1 orange"
+        ]
+      }
+    ],
+    "steps": [
+      "Bring by to a simmer and gently cook for 1 hour",
+      "Keep warm"
+    ],
+    "notes": "",
+    "raw": "Mulled Wine\n\nWine 750g\nHoney 35g\nCointreau or Brandy 85g\nGinger (thinly shaved) 7g\nStar anise 1.3g\nCloves .2g\nCardamom .6g\nCinnamon stick 2.9g\nVanilla bean 1?ea\nZest of 1 orange \n\nBring by to a simmer and gently cook for 1 hour \nKeep warm",
+    "source": "Sample from notes"
+  }
+]
