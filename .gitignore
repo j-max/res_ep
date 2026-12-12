@@ -15,6 +15,11 @@
 recipes-*.json
 import/
 
+# The database: lives on your Mac locally and on the Railway volume in production,
+# never in GitHub
+*.db
+*.db-journal
+
 # Python
 __pycache__/
 *.pyc

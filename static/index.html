@@ -13,10 +13,12 @@
       <nav>
         <a data-nav="list" href="#/">Recipes</a>
         <a data-nav="data" href="#/data">Data</a>
+        <a id="signout" href="/logout" hidden>Sign out</a>
         <a data-nav="new" class="btn primary small" href="#/new">+ New</a>
       </nav>
     </div>
   </header>
+  <p id="storewarn" class="storewarn" role="alert" hidden></p>
   <main id="app" class="wrap"><p class="empty">Loading recipes…</p></main>
   <script type="module" src="app.js"></script>
 </body>

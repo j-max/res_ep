@@ -176,6 +176,22 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .chip:focus-visib
 .panel .actions { margin-top: 12px; }
 .status { color: var(--accent); font-weight: 500; min-height: 1.5em; }
 
+/* storage warning (database not on the Railway volume) */
+.storewarn {
+  margin: 0; padding: 10px 16px; text-align: center;
+  background: var(--danger); color: #fff; font-weight: 600;
+}
+
+/* login */
+.login-page { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+.login-card {
+  width: 100%; max-width: 340px; padding: 24px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.login-card h1 { font: 600 1.5rem var(--serif); margin: 0 0 16px; }
+.login-card label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; }
+.login-card .btn { margin-top: 14px; }
+
 @media (max-width: 520px) {
   .editor .row { grid-template-columns: 1fr; }
   .detail h1 { font-size: 1.6rem; }

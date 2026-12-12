@@ -236,9 +236,14 @@ function renderDetail(id) {
 
   const favBtn = app.querySelector('#fav');
   favBtn.addEventListener('click', async () => {
-    r.favorite = !r.favorite;
-    r.updatedAt = Date.now();
-    await db.put(r);
+    const updated = { ...r, favorite: !r.favorite, updatedAt: Date.now() };
+    try {
+      await db.put(updated);
+    } catch (ex) {
+      alert(`Couldn't save: ${ex.message}`);
+      return;
+    }
+    Object.assign(r, updated);
     favBtn.textContent = r.favorite ? '★' : '☆';
     favBtn.setAttribute('aria-pressed', r.favorite);
   });
@@ -257,7 +262,12 @@ function renderDetail(id) {
 
   app.querySelector('#del').addEventListener('click', async () => {
     if (!confirm(`Delete "${r.title}"? This can't be undone.`)) return;
-    await db.remove(r.id);
+    try {
+      await db.remove(r.id);
+    } catch (ex) {
+      alert(`Couldn't delete: ${ex.message}`);
+      return;
+    }
     byId.delete(r.id);
     setAll([...byId.values()]);
     location.hash = '#/';
@@ -397,11 +407,19 @@ function renderData() {
   app.innerHTML = `
     <section class="data-view">
       <h1>Data</h1>
-      <p class="hint">${recipes.length.toLocaleString()} recipes are stored in this browser. Nothing is uploaded anywhere yet.</p>
+      <p class="hint">${recipes.length.toLocaleString()} recipes are stored in the shared database. Everyone who signs in sees the same recipes.</p>
 
       <div class="panel">
         <h2>Backup</h2>
-        <p>Download every recipe as a JSON file, or load one back in. Recipes with the same ID are replaced.</p>
+        <p>Download the whole database now and then, to keep a copy somewhere safe.</p>
+        <div class="actions">
+          <a class="btn" href="/backup" download>Download backup</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>JSON</h2>
+        <p>Download every recipe as a JSON file, or load one in. Recipes with the same ID are replaced.</p>
         <div class="actions">
           <button id="export" class="btn" type="button">Export JSON</button>
           <label class="btn">Import JSON<input id="import" type="file" accept=".json,application/json" hidden></label>
@@ -415,12 +433,6 @@ function renderData() {
           <button id="gen" class="btn" type="button">Add 4,000 test recipes</button>
           <button id="rmtest" class="btn ghost" type="button"${testCount ? '' : ' disabled'}>Remove test recipes</button>
         </div>
-      </div>
-
-      <div class="panel">
-        <h2>Start over</h2>
-        <p>Delete everything in this browser and reload the three sample recipes.</p>
-        <button id="reset" class="btn danger" type="button">Reset to samples</button>
       </div>
       <p id="status" class="status" role="status"></p>
     </section>`;
@@ -456,48 +468,44 @@ function renderData() {
 
   app.querySelector('#gen').addEventListener('click', async () => {
     status('Adding 4,000 test recipes…');
-    const list = genTestRecipes(4000);
-    await db.putMany(list);
-    list.forEach(r => byId.set(r.id, r));
-    setAll([...byId.values()]);
-    renderData();
-    app.querySelector('#status').textContent = 'Added 4,000 test recipes.';
+    try {
+      const list = genTestRecipes(4000);
+      await db.putMany(list);
+      list.forEach(r => byId.set(r.id, r));
+      setAll([...byId.values()]);
+      renderData();
+      app.querySelector('#status').textContent = 'Added 4,000 test recipes.';
+    } catch (ex) {
+      status(`Couldn't add test recipes: ${ex.message}`);
+    }
   });
 
   app.querySelector('#rmtest').addEventListener('click', async () => {
     const ids = recipes.filter(r => r.id.startsWith('test-')).map(r => r.id);
-    await db.removeMany(ids);
-    ids.forEach(id => byId.delete(id));
-    setAll([...byId.values()]);
-    renderData();
-    app.querySelector('#status').textContent = `Removed ${ids.length.toLocaleString()} test recipes.`;
-  });
-
-  app.querySelector('#reset').addEventListener('click', async () => {
-    if (!confirm('Delete every recipe in this browser and reload the samples? This can\'t be undone.')) return;
-    await db.clear();
-    setAll(await loadSeed());
-    renderData();
-    app.querySelector('#status').textContent = 'Reset to the sample recipes.';
+    try {
+      await db.removeMany(ids);
+      ids.forEach(id => byId.delete(id));
+      setAll([...byId.values()]);
+      renderData();
+      app.querySelector('#status').textContent = `Removed ${ids.length.toLocaleString()} test recipes.`;
+    } catch (ex) {
+      status(`Couldn't remove test recipes: ${ex.message}`);
+    }
   });
 }
 
 // ---------- start ----------
 
-async function loadSeed() {
-  const res = await fetch('seed-recipes.json');
-  const seed = (await res.json()).map(normalize);
-  await db.putMany(seed);
-  return seed;
-}
-
 async function init() {
   try {
-    let list = await db.getAll();
-    if (!list.length) list = await loadSeed();
-    setAll(list.map(normalize));
+    const data = await db.load();
+    setAll(data.recipes.map(normalize));
+    const warn = document.getElementById('storewarn');
+    warn.hidden = !data.storage_warning;
+    warn.textContent = data.storage_warning ? `Not saved for good: ${data.storage_warning} See DEPLOY.md.` : '';
+    document.getElementById('signout').hidden = !data.password;
   } catch (err) {
-    app.innerHTML = `<p class="empty">Couldn't open the recipe database: ${esc(err.message)}</p>`;
+    app.innerHTML = `<p class="empty">Couldn't load the recipes: ${esc(err.message)}</p>`;
     return;
   }
   window.addEventListener('hashchange', render);
