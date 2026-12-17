@@ -1,4 +1,4 @@
-"""Recipe Box: Flask + SQLite, set up the same way as the dance notes app.
+"""Rec-EP: Flask + SQLite, set up the same way as the dance notes app.
 
 Run:  python3 app.py   then open http://127.0.0.1:8123
 On Railway, set RECIPE_DB (e.g. /data/recipes.db) and APP_PASSWORD. See DEPLOY.md.
@@ -207,9 +207,9 @@ def require_login():
 
 
 LOGIN_PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><title>Recipe Box</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Rec-EP</title>
 <link rel="stylesheet" href="/styles.css"></head><body class="login-page">
-<form method="post" class="login-card"><h1>Recipe Box</h1>
+<form method="post" class="login-card"><h1>Rec-EP</h1>
 <label for="pw">Password</label><input id="pw" name="password" type="password" autofocus required>
 {error}<button class="btn primary wide">Sign in</button></form></body></html>"""
 
