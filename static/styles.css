@@ -140,7 +140,7 @@ input:focus, select:focus, textarea:focus, .btn:focus-visible, .chip:focus-visib
 .ingredients label { display: flex; align-items: center; gap: 10px; padding: 9px 2px; cursor: pointer; }
 .ingredients input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
 .ing-name { flex: 1; }
-.ing-amt { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.ing-amt { font-variant-numeric: tabular-nums; color: var(--muted); max-width: 60%; text-align: right; }
 .ing-amt.scaled { color: var(--accent); font-weight: 600; }
 .ingredients input:checked ~ span { text-decoration: line-through; opacity: 0.5; }
 

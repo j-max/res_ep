@@ -13,6 +13,7 @@
 # for the bulk import. These hold the real recipe collection, so keep
 # them out of the repo.
 recipes-*.json
+recipe-notes-*.json
 import/
 
 # The database: lives on your Mac locally and on the Railway volume in production,
